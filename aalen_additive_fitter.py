@@ -364,25 +364,15 @@ It's important to know that the naive variance estimates of the coefficients are
         time: float or None
             A specific time to get the survival function at. If None, returns survival functions for all time points.
         """
-        # 获取所有的累积风险
+
         cumulative_hazard = self.predict_cumulative_hazard(X)
 
-        # 如果没有指定time参数，返回完整的生存函数
         if times is None:
             return np.exp(-cumulative_hazard)
         
-        # 获取时间点对应的索引，假设times是已知的时间点数组
-        # 获取时间点（假设列名是时间点）
         time = cumulative_hazard.index.tolist()
         time = np.array(time)
-        # survival_values = []
-        # for t in times:
-        #     # 找到离给定时间t最近的时间点
-        #     closest_time_index = np.argmin(np.abs(time - t))
 
-        #     # 获取最接近t的生存函数值
-        #     survival_at_time = np.exp(-cumulative_hazard.iloc[closest_time_index])
-        #     survival_values.append(survival_at_time)
         closest_time_index = np.argmin(np.abs(time - times))
         survival_at_time = np.exp(-cumulative_hazard.iloc[closest_time_index])
         return survival_at_time
